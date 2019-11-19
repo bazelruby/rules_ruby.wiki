@@ -4,7 +4,7 @@ We'll try to keep this well-documented so that those trying Ruby with Bazel have
 
  * [Project History and Background](ProjectHistory)
  * [Project Code of Conduct]()
- * [Project License]()
+ * [Project License](https://github.com/yugui/rules_ruby/blob/master/LICENSE)
 
 We also have a mailing list:
 
