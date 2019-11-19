@@ -58,5 +58,8 @@ During this talk, folks at the conference will be able to download bazel, and �
 This is an audacious talk that will expose advanced and intermediate Ruby programmers to new ways of thinking about their Ruby apps — as cogs in a bigger software system, all orchestrated by the world-class, incredibly fast build system — Bazel.
 
 
-Submitted by Konstantin Gredeskoul & Co-Presenters (Yugui)
+***
+
+
+Written by: [Konstantin Gredeskoul](/kigster)
 
