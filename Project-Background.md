@@ -23,7 +23,7 @@ Without spending too much time on this, I highly recommend you read both of thos
 
  * [Monorepos: Please don’t!](https://medium.com/@mattklein123/monorepos-please-dont-e9a279be011b) by [Matt Klein](https://medium.com/@mattklein123) from Lyft Engineering, and
 
- * [Monorepo: please do!](https://medium.com/@adamhjk/monorepo-please-do-3657e08a4b70)
+ * [Monorepo: please do!](https://medium.com/@adamhjk/monorepo-please-do-3657e08a4b70) by [Adam Jacobs](https://medium.com/@adamhjk), former CTO of Chef.
 
 #### Dealing with Micro-service Hell without a Monorepo
 
