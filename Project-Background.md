@@ -67,9 +67,9 @@ And if you dig around you'll find support for some really obscure languages, suc
 
 ### But... but.. what about Ruby?
 
-Ruby support has been notably lacking. If you take a look at the [Bazel github organization](https://github.com/bazelbuild), you might notice that Ruby is barely mentioned, with the only one link to the Ruby Rules by [Yugui])(https://github.com/yugui/) who created them back a couple years ago as a personal hobby project. 
+Ruby support has been notably lacking. If you take a look at the [Bazel github organization](https://github.com/bazelbuild), you might notice that Ruby is barely mentioned, with the only one link to the Ruby Rules by [Yugui](https://github.com/yugui/) who created them back a couple years ago as a personal hobby project.
 
-Luckily she agreed to take part in this project, and so now we are collaborating and hoping to make Ruby Rules Production Ready by February 2020.
+Luckily for the ruby community she agreed to take part in this project, and so now we are collaborating and hoping to make Ruby Rules Production Ready by February 2020.
 
 ***
 
