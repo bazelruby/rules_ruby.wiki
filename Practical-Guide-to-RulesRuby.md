@@ -7,6 +7,7 @@ Here we document the various ways that we bridge Bazel and RulesRuby together.
 In your `WORKSPACE` file bring Ruby Toolchain with:
 
 ```bazel
+# file: //WORKSPACE
 workspace(name = "my_awesome_workspace")
 
 # We need this to load ruby_rules
@@ -52,7 +53,7 @@ Please note also:
 |
    2. Currently only two versions of Ruby are supported: **2.6.3** and **2.6.5**.
 
-### Using `bundle_install`
+### Using repository rule `bundle_install`
 
 Since in Bazel, third party dependencies can only be loaded by a repository rule, thus exists `bundle_install` that is made to do just that.
 
@@ -80,10 +81,48 @@ We'll look into it in the next section.
 
 ## Build-file
 
-When you run `ruby_library`, or `ruby_binary` or `ruby_test` Bazel rules the following is roughly happening:
+A Ruby BUILD file may look something like this:
 
-   
+```bazel
+# file: //foo/BUILD
+package(default_visibility = ["//:__subpackages__"])
 
+load(
+    "@bazelruby_ruby_rules//ruby:defs.bzl",
+    "ruby_binary",
+    "ruby_library",
+    "ruby_test",
+)
 
-## Open Questions
+ruby_library(
+    name = "foo-lib",
+    srcs = glob(["lib/**/*.rb", "bin/foo"]),
+    includes = ["//foo/lib"],       # this is the directory added to $LOAD_PATH, but it must be
+                                    # declared as absolute in relation to the top level workspace.
+    deps = [
+        "@bundle//:awesome_print",  # these gems must be present in the top level Gemfile
+        "@bundle//:tty-ui",         # but then you can include them here like so.
+        "@bundle//:foo-bar",
+    ],
+)
+
+ruby_binary(
+    name = "foo-bin",
+    srcs = ["bin/foo"],
+    main = "bin/foo",
+    deps = [
+        "//foo:foo-lib",            # we depend on the library created above
+        "@bundle//:thor",           # and some gems, some of which may be different.
+        "@bundle//:awesome_print",  
+        "@bundle//:tty-ui",         
+        "@bundle//:foo-bar",
+    ],
+)
+```
+
+So effectively each build target has to declare explicit dependencies on all sources, executables as well as the bundled gems one by one. 
+
+This may get automated or auto-generated soon, but for now this mimics closely to how Bazel NPM rules function.
+ 
+# Open Questions
 
