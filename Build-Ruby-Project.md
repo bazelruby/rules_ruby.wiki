@@ -110,6 +110,14 @@ ruby_binary(
     name = "foo-bin",
     srcs = ["bin/foo"],
     main = "bin/foo",
+    args = [
+      "-f",
+      "config.ru"
+      "--logging=enabled"
+    ],
+    env = {
+       "MALLOC_ARENA_MAX": 2        # set environment 
+    },
     deps = [
         "//foo:foo-lib",            # we depend on the library created above
         "@bundle//:thor",           # and some gems, some of which may be different.
@@ -123,6 +131,16 @@ ruby_binary(
 So effectively each build target has to declare explicit dependencies on all sources, executables as well as the bundled gems one by one. 
 
 This may get automated or auto-generated soon, but for now this mimics closely to how Bazel NPM rules function.
+
+# What if things break?
+
+Yes, today many things may break. You might encounter issues with:
+
+ * gems requiring native extensions compilation
+ * gems loading stuff from other gem's sources
+ * Ruby programs that use `__dir__` instead of `__FILE__` for requiring source files.
+
+More updates will be added here as they available. Thanks!
  
 ## What's Coming?
 
