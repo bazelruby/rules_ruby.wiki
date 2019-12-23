@@ -2,7 +2,7 @@ Here we document the various ways that we bridge Bazel and RulesRuby together.
 
 ## Design Decisions and RulesRuby Under the Hood
 
-### Repository-level Configuration
+### Repository Context
 
 In your `WORKSPACE` file bring Ruby Toolchain with:
 
@@ -79,9 +79,9 @@ Your individual Ruby projects won't need every single dependency from this file,
 
 We'll look into it in the next section.
 
-## Build-file
+## Package Context
 
-A Ruby BUILD file may look something like this:
+Bazel package is any directory with a BUILD file in it. A Ruby BUILD file may look something like this:
 
 ```bazel
 # file: //foo/BUILD
@@ -124,5 +124,8 @@ So effectively each build target has to declare explicit dependencies on all sou
 
 This may get automated or auto-generated soon, but for now this mimics closely to how Bazel NPM rules function.
  
-# Open Questions
+## What's Coming?
 
+We are still ironing out the kinks on how to deal with the gems in general and in particular bundled gems. 
+
+**There may be breaking changes in the future.**
